@@ -1,0 +1,6 @@
+```text
+__pycache__/
+*.pyc
+temp_params.csv
+*.csv
+.DS_Store
