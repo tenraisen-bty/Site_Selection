@@ -13,4 +13,9 @@ Flexible Weighting: "Min/Max" preferences and weight scores for each criterion c
 Distance Penalty: Logistics optimization is performed using an inter-city distance matrix (crfp1_df.xlsx).
 
 Automated Reporting: Results are automatically saved to the desktop in Excel format.
+
+For using without a problem, you should write these in terminal:
+pip install -r requirements.txt
+
+Or you can click start.bat 2 times
 git clone https://github.com/tenraisen-bty/Site_Selection.git
