@@ -1,3 +1,9 @@
+required_packages <- c("dplyr", "readxl", "writexl", "readr", "stringr", "tidyselect")
+new_packages <- required_packages[!(required_packages %in% installed.packages()[,"Package"])]
+if(length(new_packages)) {
+  cat(">> Missing R packages are being installed...\n")
+  install.packages(new_packages, repos = "http://cran.us.r-project.org")
+}
 library(dplyr)
 library(readxl)
 library(writexl)
