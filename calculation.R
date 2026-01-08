@@ -12,13 +12,13 @@ library(stringr)
 library(tidyselect)
 
 # --- ADIM 1: city.R ÇALIŞTIR ---
-cat(">> [calculation.R] Baslatiliyor...\n")
-if(!file.exists("city.R")) stop("HATA: 'city.R' bulunamadi!")
+cat(">> [calculation.R] Starting...\n")
+if(!file.exists("city.R")) stop("Error: 'city.R' couldn't found!")
 source("city.R") 
 
 # --- ARGÜMANLARI AL ---
 args <- commandArgs(trailingOnly = TRUE)
-if(length(args) < 3) stop("Eksik argüman! Python'dan calistirin.")
+if(length(args) < 3) stop("Lack of argument! Please run it in Phyton.")
 
 user_filepath <- args[1]
 params_filepath <- args[2]
@@ -71,7 +71,7 @@ if(nrow(params_df) > 0) {
 }
 
 # --- ADIM 4: MESAFE İLE BİRLEŞTİRME ---
-if(!exists("icrfp_df")) stop("HATA: Mesafe puanlari (icrfp_df) olusmadi.")
+if(!exists("icrfp_df")) stop("Error: Distance Points (icrfp_df) couldn't be created.")
 
 final_results <- icrfp_df %>%
   # Mesafe tablosuna (Sol) kullanıcı verilerini (Sağ) ekliyoruz
@@ -111,4 +111,4 @@ yeni_dosya_ismi <- paste0(dosya_ismi_saf, "_results.xlsx")
 out_file <- file.path(klasor_adi, yeni_dosya_ismi)
 
 write_xlsx(final_results, out_file)
-cat(">> Islem Basarili! Dosya:", out_file)
+cat(">> Process completed successfully! File:", out_file)
